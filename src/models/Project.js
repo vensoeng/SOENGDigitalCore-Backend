@@ -5,9 +5,12 @@ class Project {
     user_id,
     service_id,
     title,
+    title_kh,
     des,
+    des_kh,
     img,
     tags,
+    tags_kh,
     link,
     ifram,
     view_count,
@@ -20,10 +23,13 @@ class Project {
     this.service_id = service_id;
     this.main_ti = main_ti;
     this.title = title;
+    this.title_kh = title_kh;
     this.des = des;
+    this.des_kh = des_kh;
     this.detail = detail;
     this.img = img;
     this.tags = tags;
+    this.tags_kh = tags_kh;
     this.link = link;
     this.ifram = ifram;
     this.view_count = view_count;

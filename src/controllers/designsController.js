@@ -39,12 +39,17 @@ exports.createDesign = async (req, res) => {
       user_id: req.user?.id || null, 
       cat_id: designData.cat_id,
       main_ti: designData.main_ti,
+      main_title_kh: designData.main_title_kh || "",
       title: designData.title,
+      title_kh: designData.title_kh || "",
       des: designData.des,
+      des_kh: designData.des_kh || "",
       detail: designData.detail || "",
+      detail_kh: designData.detail_kh || "",
       img: imageName,                 
       list_img: designData.list_img || "",
       tags: designData.tags || "",
+      tags_kh: designData.tags_kh || "",
       share_count: parseInt(designData.share_count) || 0,
       view_count: parseInt(designData.view_count) || 0,
       created_at: new Date().toISOString(),
@@ -162,74 +167,6 @@ exports.deleteDesign = async (req, res) => {
   }
 };
 
-// exports.getAllDesign = async (req, res) => {
-//   try {
-//     let designs = await readJsonFile(DESIGNS_FILE_PATH, []);
-//     const { search, cat_id, status, page, limit } = req.query;
-
-//     if (search) {
-//       const searchLower = search.toLowerCase();
-//       designs = designs.filter(s => 
-//         (s.title && s.title.toLowerCase().includes(searchLower)) ||
-//         (s.title_kh && s.title_kh.toLowerCase().includes(searchLower)) ||
-//         (s.description && s.description.toLowerCase().includes(searchLower))
-//       );
-//     }
-
-//     if (cat_id) {
-//       designs = designs.filter(s => String(s.cat_id) === String(cat_id));
-//     }
-
-//     if (status) {
-//       designs = designs.filter(s => s.status === status);
-//     }
-
-//     designs.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
-
-//     const formattedDesigns = designs.map(s => ({
-//       ...s,
-//       created_at: formatBackendDate(s.created_at),
-//       updated_at: formatBackendDate(s.updated_at)
-//     }));
-
-//     const totalItems = formattedDesigns.length;
-
-//     if (page || limit) {
-//       const currentPage = parseInt(page) || 1;
-//       const pageSize = parseInt(limit) || 10;
-//       const startIndex = (currentPage - 1) * pageSize;
-//       const endIndex = startIndex + pageSize;
-
-//       const paginatedData = formattedDesigns.slice(startIndex, endIndex);
-
-//       return res.json({
-//         success: true,
-//         meta: {
-//           total_items: totalItems,
-//           current_page: currentPage,
-//           limit: pageSize,
-//           total_pages: Math.ceil(totalItems / pageSize)
-//         },
-//         data: paginatedData
-//       });
-//     }
-
-//     return res.json({
-//       success: true,
-//       total: totalItems,
-//       data: formattedDesigns
-//     });
-
-//   } catch (err) {
-//     return res.status(500).json({
-//       success: false,
-//       message: "Server error",
-//       error: err.message
-//     });
-//   }
-// };
-
-
 // Helper function to shuffle an array randomly
 const shuffleArray = (array) => {
   for (let i = array.length - 1; i > 0; i--) {
@@ -245,7 +182,7 @@ exports.getAllDesign = async (req, res) => {
 
     const { search, cat_id, status, page, limit, random } = req.query;
 
-    // 1. Search filter (handles both 'description' and 'des')
+    // Search filter (handles both 'description' and 'des')
     if (search) {
       const searchLower = search.toLowerCase();
       designs = designs.filter(s => 
@@ -256,25 +193,25 @@ exports.getAllDesign = async (req, res) => {
       );
     }
 
-    // 2. Category filter
+    // Category filter
     if (cat_id) {
       const catIdsArray = String(cat_id).split(',').map(id => id.trim());
       designs = designs.filter(s => catIdsArray.includes(String(s.cat_id)));
     }
 
-    // 3. Status filter (safely converts boolean or string status to string)
+    // Status filter (safely converts boolean or string status to string)
     if (status !== undefined) {
       designs = designs.filter(s => String(s.status) === String(status));
     }
 
-    // 4. Sorting / Randomizing
+    // Sorting / Randomizing
     if (random === 'true') {
       designs = shuffleArray(designs);
     } else {
       designs.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
     }
 
-    // 5. Formatting dates
+    // Formatting dates
     const formattedDesigns = designs.map(s => ({
       ...s,
       created_at: formatBackendDate(s.created_at),
@@ -283,7 +220,7 @@ exports.getAllDesign = async (req, res) => {
 
     const totalItems = formattedDesigns.length;
 
-    // 6. Pagination
+    // Pagination
     if (page || limit) {
       const currentPage = parseInt(page) || 1;
       const pageSize = parseInt(limit) || 10;

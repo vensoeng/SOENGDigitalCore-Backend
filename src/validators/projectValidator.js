@@ -11,10 +11,12 @@ const createDesignSchema = Joi.object({
     "string.empty": "Title មិនអាចទទេបានទេ",
     "any.required": "សូមបញ្ចូល Title"
   }),
+  title_kh: Joi.string().trim().allow("", null).optional(),
   des: Joi.string().trim().required().messages({
     "string.empty": "Description មិនអាចទទេបានទេ",
     "any.required": "សូមបញ្ចូល Description"
   }),
+  des_kh: Joi.string().trim().allow("", null).optional(),
   link: Joi.string().trim().required().messages({
     "string.empty": "Link មិនអាចទទេបានទេ",
     "any.required": "សូមបញ្ចូល Link"
@@ -22,6 +24,7 @@ const createDesignSchema = Joi.object({
   ifram: Joi.string().trim().allow("", null).optional(),
   img: Joi.string().trim().allow("", null).optional(),
   tags: Joi.string().trim().allow('', null).optional(),
+  tags_kh: Joi.string().trim().allow("", null).optional(),
   view_count: Joi.number().integer().min(0).empty("").default(0),
   created_at: Joi.date().optional(),
   updated_at: Joi.date().optional()

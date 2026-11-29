@@ -21,7 +21,19 @@ const formatBackendDate = (dateInput) => {
 
 exports.createBlog = async (req, res) => {
   try {
-    const { status, title, des, detail, main_hastag, hastag } = req.body;
+    const { 
+      status, 
+      title,
+      title_kh, 
+      des,
+      des_kh,
+      detail,
+      detail_kh,
+      main_hastag,
+      main_hastag_kh,
+      hastag,
+      hastag_kh 
+    } = req.body;
 
     if (!title) {
       return res.status(400).json({ message: "ចំណងជើងមិនអាចទទេបានទេ!" });
@@ -50,10 +62,15 @@ exports.createBlog = async (req, res) => {
       req.user.id,
       status || 0,
       title,
+      title_kh,
       des,
+      des_kh,
       detail,
+      detail_kh,
       main_hastag,
+      main_hastag_kh,
       hastag,
+      hastag_kh,
       imageName,     
       htmlFileName,
       new Date(),
@@ -82,7 +99,20 @@ exports.updateBlog = async (req, res) => {
       return res.status(403).json({ message: "Unauthorized to edit this blog" });
     }
 
-    const { status, title, des, detail, main_hastag, hastag, htmlContent } = req.body;
+    const { 
+      status, 
+      title,
+      title_kh,
+      des,
+      des_kh,
+      detail,
+      detail_kh,
+      main_hastag,
+      main_hastag_kh,
+      hastag,
+      hastag_kh,
+      htmlContent 
+    } = req.body;
 
     let imageName = currentBlog.img;
     if (req.files?.img?.[0]?.buffer) {
@@ -135,10 +165,15 @@ exports.updateBlog = async (req, res) => {
       ...currentBlog,
       status: status || currentBlog.status,
       title: title || currentBlog.title,
+      title_kh: title_kh || currentBlog.title_kh,
       des: des || currentBlog.des,
+      des_kh: des_kh || currentBlog.des_kh,
       detail: detail || currentBlog.detail,
+      detail_kh: detail_kh || currentBlog.detail_kh,
       main_hastag: main_hastag || currentBlog.main_hastag,
+      main_hastag_kh: main_hastag_kh || currentBlog.main_hastag_kh,
       hastag: hastag || currentBlog.hastag,
+      hastag_kh: hastag_kh || currentBlog.hastag_kh,
       img: imageName,
       file: htmlFileName, 
       updated_at: new Date()
@@ -151,7 +186,6 @@ exports.updateBlog = async (req, res) => {
   }
 };
 
-// 🛠️ ផ្នែកទទួលបានការកែសម្រួលដើម្បីបំបាត់ Invalid Date
 exports.getAllBlogs = async (req, res) => {
   try {
     let blogs = await readJsonFile(BLOGS_FILE_PATH, []);
@@ -181,7 +215,6 @@ exports.getBlogById = async (req, res) => {
 
     if (!blog) return res.status(404).json({ message: "Blog not found" });
 
-    // Format ថ្ងៃខែសម្រាប់ទិន្នន័យ একক (Single Object)
     const formattedBlog = {
       ...blog,
       created_at: formatBackendDate(blog.created_at),
